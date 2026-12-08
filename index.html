@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kindly Respond</title>
+  <meta name="description" content="You're invited — please let us know if you can join us.">
+  <script>
+    (function (d) {
+      d.classList.add("js");
+      // Show the sealed envelope first (skipped when linking straight to a section, e.g. #rsvp)
+      if (!location.hash) d.classList.add("sealed");
+    })(document.documentElement);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/envelope.css">
+</head>
+<body>
+
+  <!-- Reusable botanical sprig (navy leaves on a curved stem) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 200 320">
+      <path d="M100 318 C 90 240 114 150 100 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <path d="M0 0 C18 -15 46 -15 66 0 C46 15 18 15 0 0Z" transform="translate(96 278) rotate(-150)"/>
+        <path d="M0 0 C18 -15 46 -15 66 0 C46 15 18 15 0 0Z" transform="translate(97 244) rotate(-28)"/>
+        <path d="M0 0 C17 -14 42 -14 60 0 C42 14 17 14 0 0Z" transform="translate(103 206) rotate(-154)"/>
+        <path d="M0 0 C17 -14 42 -14 60 0 C42 14 17 14 0 0Z" transform="translate(105 170) rotate(-26)"/>
+        <path d="M0 0 C15 -12 37 -12 52 0 C37 12 15 12 0 0Z" transform="translate(106 132) rotate(-152)"/>
+        <path d="M0 0 C15 -12 37 -12 52 0 C37 12 15 12 0 0Z" transform="translate(104 96) rotate(-30)"/>
+        <path d="M0 0 C12 -10 30 -10 42 0 C30 10 12 10 0 0Z" transform="translate(102 60) rotate(-148)"/>
+        <path d="M0 0 C12 -10 30 -10 42 0 C30 10 12 10 0 0Z" transform="translate(101 34) rotate(-34)"/>
+        <path d="M0 0 C9 -8 22 -8 32 0 C22 8 9 8 0 0Z" transform="translate(100 16) rotate(-92)"/>
+      </g>
+    </symbol>
+
+    <!-- Wax seal art -->
+    <defs>
+      <radialGradient id="wax" cx="36%" cy="30%" r="78%">
+        <stop offset="0" stop-color="#3d5ea3"/>
+        <stop offset=".45" stop-color="#1d3363"/>
+        <stop offset="1" stop-color="#08112a"/>
+      </radialGradient>
+      <radialGradient id="wax-inner" cx="40%" cy="34%" r="72%">
+        <stop offset="0" stop-color="#2c4884"/>
+        <stop offset="1" stop-color="#101f45"/>
+      </radialGradient>
+      <linearGradient id="goldfoil" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6e1ad"/>
+        <stop offset=".5" stop-color="#cfa863"/>
+        <stop offset="1" stop-color="#9c7639"/>
+      </linearGradient>
+      <pattern id="liner" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#1a2d5a"/>
+        <circle cx="4" cy="4" r="1.1" fill="#c9ad74" opacity=".5"/>
+        <circle cx="12" cy="12" r="1.1" fill="#c9ad74" opacity=".3"/>
+      </pattern>
+    </defs>
+    <symbol id="seal-art" viewBox="0 0 120 120">
+      <path d="M60 5C74 4 83 11 93 15c11 5 16 14 20 26 4 11 3 22 1 33-2 12-9 21-18 29-9 8-21 12-34 12-13 1-26-3-36-11C16 96 8 86 6 73 4 61 5 49 9 38c4-11 13-20 24-26C42 7 50 5 60 5Z" fill="url(#wax)"/>
+      <path d="M60 5C74 4 83 11 93 15c11 5 16 14 20 26 4 11 3 22 1 33" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="41" fill="url(#wax-inner)"/>
+      <circle cx="60" cy="60" r="41" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2.2"/>
+      <circle cx="60.9" cy="60.9" r="41" fill="none" stroke="#fff" stroke-opacity=".14"/>
+      <circle cx="60" cy="60" r="35" fill="none" stroke="url(#goldfoil)" stroke-width="1" stroke-dasharray="1.2 3.4"/>
+      <g font-family="'Pinyon Script', 'Snell Roundhand', Georgia, serif" font-size="40" text-anchor="middle">
+        <text x="61" y="74" fill="#000" fill-opacity=".45">R<tspan font-size="20" dy="-7">&amp;</tspan><tspan dy="7">J</tspan></text>
+        <text x="60" y="73" fill="url(#goldfoil)">R<tspan font-size="20" dy="-7">&amp;</tspan><tspan dy="7">J</tspan></text>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ============ SEALED ENVELOPE (first screen) ============ -->
+  <div class="invite" id="invite" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+    <div class="invite-frame" aria-hidden="true"></div>
+    <div class="dust" id="dust" aria-hidden="true"></div>
+
+    <div class="invite-head">
+      <p class="invite-eyebrow">Reden &amp; Josefa</p>
+      <p class="invite-title">A letter for you</p>
+    </div>
+
+    <div class="scene">
+      <div class="stage" id="stage">
+        <div class="env-back piece" aria-hidden="true"></div>
+
+        <!-- front pocket: side flaps + bottom flap -->
+        <svg class="pocket piece" viewBox="0 0 500 330" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pk-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6d2a8"/><stop offset="1" stop-color="#f2e3c3"/></linearGradient>
+            <linearGradient id="pk-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e6d2a8"/><stop offset="1" stop-color="#f2e3c3"/></linearGradient>
+            <linearGradient id="pk-b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#efdfbc"/><stop offset="1" stop-color="#f8eed8"/></linearGradient>
+          </defs>
+          <path d="M0 0 L264 178 L0 330 Z" fill="url(#pk-l)"/>
+          <path d="M500 0 L236 178 L500 330 Z" fill="url(#pk-r)"/>
+          <path d="M0 326 L226 164 Q250 147 274 164 L500 326" fill="none" stroke="#5a4320" stroke-opacity=".14" stroke-width="7" vector-effect="non-scaling-stroke"/>
+          <path d="M0 330 L226 170 Q250 154 274 170 L500 330 Z" fill="url(#pk-b)" stroke="#b8945a" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>
+          <path d="M22 318 L229 182 Q250 168 271 182 L478 318" fill="none" stroke="#b8945a" stroke-opacity=".4" vector-effect="non-scaling-stroke"/>
+          <rect x=".5" y=".5" width="499" height="329" fill="none" stroke="#b8945a" stroke-opacity=".55" vector-effect="non-scaling-stroke"/>
+        </svg>
+
+        <p class="env-to piece" aria-hidden="true">To our dearest guest</p>
+
+        <!-- top flap: cream outside, navy liner inside -->
+        <div class="flap piece" aria-hidden="true">
+          <svg class="face front" viewBox="0 0 500 200" preserveAspectRatio="none">
+            <defs><linearGradient id="fl-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7edd5"/><stop offset="1" stop-color="#e4cea2"/></linearGradient></defs>
+            <path d="M0 5 L228 192 Q250 208 272 192 L500 5" fill="none" stroke="#5a4320" stroke-opacity=".16" stroke-width="8" vector-effect="non-scaling-stroke"/>
+            <path d="M0 0 H500 L272 186 Q250 202 228 186 Z" fill="url(#fl-front)" stroke="#b8945a" stroke-opacity=".6" vector-effect="non-scaling-stroke"/>
+            <path d="M26 9 H474 L268 175 Q250 188 232 175 Z" fill="none" stroke="#b8945a" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <svg class="face back" viewBox="0 0 500 200" preserveAspectRatio="none">
+            <path d="M0 200 H500 L272 14 Q250 -2 228 14 Z" fill="url(#liner)" stroke="#b8945a" stroke-opacity=".6" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <button class="seal" id="seal" type="button" aria-label="Break the seal to open the invitation">
+          <span class="seal-half l"><svg viewBox="0 0 120 120"><use href="#seal-art"/></svg></span>
+          <span class="seal-half r"><svg viewBox="0 0 120 120"><use href="#seal-art"/></svg></span>
+        </button>
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
+      </div>
+
+      <div class="letter-clip" id="letter-clip" inert>
+        <article class="letter" id="letter" aria-labelledby="letter-names">
+          <div class="l-flourish" aria-hidden="true">
+            <svg class="fl-l"><use href="#sprig"/></svg><i>✦</i><svg class="fl-r"><use href="#sprig"/></svg>
+          </div>
+          <p class="l-eyebrow">Together with their families</p>
+          <h2 class="l-names" id="letter-names">Reden <span>&amp;</span> Josefa</h2>
+          <p class="l-text">request the pleasure of your company<br>at the celebration of their marriage</p>
+          <div class="l-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          <p class="l-date">Saturday · The Eighteenth of December</p>
+          <p class="l-year">Two thousand and twenty-seven</p>
+          <p class="l-text small">at four o'clock in the afternoon<br>The Garden Pavilion</p>
+          <p class="l-tag">#REDENakayJosefa</p>
+          <button class="btn btn-navy l-enter" id="enter-btn" type="button">Open the Invitation</button>
+        </article>
+      </div>
+    </div>
+
+    <p class="invite-hint" aria-hidden="true">Touch the seal to open</p>
+  </div>
+
+  <!-- ============ HERO (cream, parallax botanicals) ============ -->
+  <header class="hero" id="top">
+    <div class="frame" aria-hidden="true"></div>
+
+    <!-- back layer: faint, large, slow -->
+    <div class="leaf leaf-back tl" data-speed="0.12" aria-hidden="true"><svg class="sway slow"><use href="#sprig"/></svg></div>
+    <div class="leaf leaf-back br" data-speed="0.12" aria-hidden="true"><svg class="sway slow"><use href="#sprig"/></svg></div>
+
+    <!-- front layer: solid navy, moves the opposite way for depth -->
+    <div class="leaf leaf-front tl" data-speed="-0.18" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+    <div class="leaf leaf-front tr" data-speed="-0.25" aria-hidden="true"><svg class="sway delay"><use href="#sprig"/></svg></div>
+    <div class="leaf leaf-front bl" data-speed="-0.3" aria-hidden="true"><svg class="sway delay"><use href="#sprig"/></svg></div>
+    <div class="leaf leaf-front br" data-speed="-0.22" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <div class="hero-content" data-speed="0.35">
+      <p class="eyebrow intro" style="--d:.2s">Together with their families</p>
+      <h1 class="names">
+        <span class="intro from-left" style="--d:.5s">Reden</span>
+        <span class="amp intro" style="--d:.9s">&amp;</span>
+        <span class="intro from-right" style="--d:.5s">Josefa</span>
+      </h1>
+      <div class="rule" aria-hidden="true"><span class="draw" style="--d:1.1s"></span><i class="intro" style="--d:1.3s">✦</i><span class="draw" style="--d:1.1s"></span></div>
+      <p class="hero-date intro" style="--d:1.4s">Saturday, the Eighteenth of December · 2027</p>
+      <p class="hashtag intro" style="--d:1.55s">#REDENakayJosefa</p>
+      <a href="#rsvp" class="btn btn-navy intro" style="--d:1.7s">Kindly Respond</a>
+    </div>
+
+    <a href="#details" class="scroll-cue intro" style="--d:2.2s" aria-label="Scroll to details"><span></span></a>
+
+    <svg class="hero-edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- ============ DETAILS (navy) ============ -->
+    <section class="details" id="details">
+      <div class="wrap">
+        <p class="script reveal">The Celebration</p>
+        <h2 class="reveal">Join us for an evening of love, laughter &amp; dancing</h2>
+
+        <div class="cards">
+          <article class="card reveal" style="--d:0s">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-.75 3v5.31l4.22 2.53.77-1.28-3.49-2.09V7h-1.5Z"/></svg>
+            </div>
+            <h3>When</h3>
+            <p>Saturday, December 18, 2027</p>
+            <p class="muted">Ceremony at four o'clock<br>Reception to follow</p>
+          </article>
+
+          <article class="card reveal" style="--d:.15s">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            </div>
+            <h3>Where</h3>
+            <p>The Garden Pavilion</p>
+            <p class="muted">123 Rosewood Lane<br>Your City</p>
+          </article>
+
+          <article class="card reveal" style="--d:.3s">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 9.5 8.5 3 9.27l4.9 4.36L6.5 20 12 16.6 17.5 20l-1.4-6.37L21 9.27l-6.5-.77Z"/></svg>
+            </div>
+            <h3>Attire</h3>
+            <p>Formal / Black Tie Optional</p>
+            <p class="muted">Navy &amp; cream tones<br>warmly welcomed</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE BAND (cream, parallax sprigs) ============ -->
+    <section class="band" aria-label="Quote">
+      <div class="leaf band-leaf left" data-band-speed="0.25" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+      <div class="leaf band-leaf right" data-band-speed="-0.25" aria-hidden="true"><svg class="sway delay"><use href="#sprig"/></svg></div>
+      <blockquote class="reveal">
+        <p>“Whatever our souls are made of, his and mine are the same.”</p>
+        <cite>— Emily Brontë</cite>
+      </blockquote>
+    </section>
+
+    <!-- ============ RSVP (navy) ============ -->
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp-card reveal">
+        <p class="script">Kindly Respond</p>
+        <h2>Will you join us?</h2>
+        <p class="muted center">Please reply by <strong>November 18, 2027</strong></p>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name">
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="opt">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com">
+          </div>
+
+          <fieldset class="field choice">
+            <legend>Will you be attending?</legend>
+            <div class="choices">
+              <label class="choice-card">
+                <input type="radio" name="attending" value="yes" required>
+                <span>
+                  <strong>Joyfully accepts</strong>
+                  <small>Can't wait to celebrate</small>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="attending" value="no">
+                <span>
+                  <strong>Regretfully declines</strong>
+                  <small>Celebrating from afar</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="yes-only" id="yes-only" hidden>
+            <div class="field">
+              <label for="guests">Number of guests (including you)</label>
+              <select id="guests" name="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dietary">Dietary requirements <span class="opt">(optional)</span></label>
+              <input id="dietary" name="dietary" type="text" maxlength="200" placeholder="Vegetarian, allergies…">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">A note for the couple <span class="opt">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" maxlength="600" placeholder="Share your wishes…"></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+
+          <button type="submit" class="btn btn-solid" id="submit-btn">Send RSVP</button>
+        </form>
+
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <p class="script">Thank you</p>
+          <h3 id="thanks-title">Your response has been received.</h3>
+          <p class="muted" id="thanks-msg"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script">R &amp; J</p>
+    <p class="footer-date">12 · 18 · 2027</p>
+    <p class="footer-tag">Share your photos with us at <strong>#REDENakayJosefa</strong></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/envelope.js"></script>
+</body>
+</html>

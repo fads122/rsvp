@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// =========================================================
+// Firestore security rules — Reden & Josefa RSVP
+// Firebase console → Firestore Database → Rules → paste → Publish
+// =========================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // An admin is a logged-in user whose email has a document in /admins.
+    // (Firestore → Start collection "admins" → Document ID = the admin's email)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+
+    function validRsvp(d) {
+      return d.keys().hasOnly(['name', 'email', 'attending', 'guests', 'dietary', 'message', 'createdAt'])
+        && d.keys().hasAll(['name', 'attending', 'guests', 'createdAt'])
+        && d.name is string && d.name.trim().size() > 0 && d.name.size() <= 120
+        && (!('email' in d)   || (d.email is string   && d.email.size()   <= 160))
+        && (!('dietary' in d) || (d.dietary is string && d.dietary.size() <= 200))
+        && (!('message' in d) || (d.message is string && d.message.size() <= 600))
+        && d.attending in ['Yes', 'No']
+        && d.guests is int && d.guests >= 0 && d.guests <= 10
+        && d.createdAt == request.time;
+    }
+
+    match /rsvps/{rsvpId} {
+      allow create: if validRsvp(request.resource.data);  // guests: add only
+      allow read, delete: if isAdmin();                    // admins: view & delete
+      allow update: if false;
+    }
+
+    // The admin list itself can't be read or changed from the website.
+    match /admins/{email} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RSVP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <!-- ===== Login ===== -->
+  <section class="login" id="login">
+    <form class="login-card" id="login-form">
+      <p class="script">Guest List</p>
+      <h1>Admin access</h1>
+      <p class="muted" id="demo-note" hidden>Demo mode — password is <strong>demo</strong></p>
+      <div class="field" id="email-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn btn-solid" id="login-btn" type="submit">Enter</button>
+      <a class="back" href="index.html">← Back to invitation</a>
+    </form>
+  </section>
+
+  <!-- ===== Dashboard ===== -->
+  <section class="dash" id="dash" hidden>
+    <header class="dash-head">
+      <div>
+        <p class="script">Guest List</p>
+        <h1>RSVP Responses</h1>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-line" id="refresh-btn" type="button">Refresh</button>
+        <button class="btn btn-line" id="export-btn" type="button">Export CSV</button>
+        <button class="btn btn-line" id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat stat-yes"><span id="s-yes">0</span><small>Attending</small></div>
+      <div class="stat stat-no"><span id="s-no">0</span><small>Declined</small></div>
+      <div class="stat"><span id="s-guests">0</span><small>Total guests</small></div>
+      <div class="stat"><span id="s-total">0</span><small>Responses</small></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search name, email, notes…" aria-label="Search responses">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-filter="all" aria-selected="true">All</button>
+        <button role="tab" class="tab" data-filter="Yes" aria-selected="false">Yes</button>
+        <button role="tab" class="tab" data-filter="No" aria-selected="false">No</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Response</th>
+            <th>Guests</th>
+            <th>Email</th>
+            <th>Dietary</th>
+            <th>Message</th>
+            <th>Received</th>
+            <th><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No responses yet.</p>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
