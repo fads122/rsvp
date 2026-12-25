@@ -1,0 +1,81 @@
+
+.floral {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  opacity: 0;
+  animation: floralIn 1.35s cubic-bezier(.2,.7,.2,1) .55s forwards;
+}
+@keyframes floralIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+.floral-a { left: -45%; top: -24%; width: 191%; height: 155%; }
+.floral-b { left: -18%; top: -10%; width: 136%; height: 162%; }
+.floral-c { left: -39%; top: -52%; width: 177%; height: 207%; }
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flowerSway 8.5s ease-in-out 2.2s infinite alternate;
+}
+.sway-l { transform-origin: 80% 70%; }
+@keyframes flowerSway {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.2deg); }
+}
+
+.opening .floral, .reading .floral, .read .floral, .done .floral {
+  animation: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+@media (max-width: 700px) {
+  /* Keep the sprays inside the narrow screen by moving them to the open space
+     above and below the envelope instead of off the side edges. */
+  .floral-a {
+    left: -8%;
+    top: -78%;
+    width: 116%;
+    height: 94%;
+    transform: none;
+  }
+  .floral-b { left: -6%; width: 112%; }
+  .floral-c {
+    left: 2%;
+    top: -62%;
+    width: 96%;
+    height: 224%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floral, .sway { animation: none !important; }
+  .floral { opacity: 1; }
+}
+
+
+.floral-mobile { display: none; }
+.floral-a-m, .floral-c-m {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  .floral-a, .floral-c { display: none; }
+  .floral-mobile { display: block; }
+  .floral-b { translate: 0 26px; }
+}
+
+/* Garland is only for the narrow screen. Desktop keeps the side sprays. */
+.floral-garland-mobile { display: none; }
+@media (max-width: 700px) {
+  .floral-a,
+  .floral-mobile,
+  .floral-a-m { display: none !important; }
+  .floral-garland-mobile { display: block; }
+}

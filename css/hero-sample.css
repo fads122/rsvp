@@ -1,0 +1,121 @@
+
+/* ===== Rich hero invitation samples: shared ===== */
+.hero .leaf, .hero .petals, .hero .hero-edge { display: none !important; }
+.hero .frame {
+  inset: 22px;
+  border: 1.6px solid rgba(156, 118, 48, .92);
+  z-index: 1;
+}
+.hero .frame::after {
+  inset: 7px;
+  border: 1.15px solid rgba(168, 132, 63, .78);
+}
+.hero-content { z-index: 4; }
+.hflor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  animation: hflorIn 1.4s cubic-bezier(.2,.7,.2,1) .35s forwards;
+}
+.hflor svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes hflorIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.crest {
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 36px;
+  translate: -50% calc(-50% - 168px);
+  z-index: 3;
+}
+@media (max-width: 700px) {
+  .hero .frame { inset: 12px; }
+  .hero .frame::after { inset: 5px; }
+  .crest {
+    width: 132px;
+    height: 28px;
+    translate: -50% calc(-50% - 148px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hflor { animation: none !important; opacity: 1; }
+}
+
+/* Sample 1: Corner Cascades */
+.hflor[class*="c-"] { width: 430px; height: 430px; }
+.c-tl { left: 28px; top: 28px; }
+.c-tr { right: 28px; top: 28px; }
+.c-bl { left: 28px; bottom: 28px; }
+.c-br { right: 28px; bottom: 28px; }
+.c-tr svg { transform: scaleX(-1); }
+.c-bl svg { transform: scaleY(-1); }
+.c-br svg { transform: scale(-1); }
+.filigree {
+  left: 50%;
+  bottom: 34px;
+  width: 700px;
+  height: 40px;
+  translate: -50% 0;
+  z-index: 2;
+}
+.hero .scroll-cue { bottom: 112px; }
+@media (max-width: 1100px) {
+  .hflor[class*="c-"] { width: 340px; height: 340px; }
+}
+@media (max-width: 700px) {
+  .hflor[class*="c-"] { width: 168px; height: 168px; }
+  .c-tl { left: 16px; top: 16px; }
+  .c-tr { right: 16px; top: 16px; }
+  .c-bl { left: 16px; bottom: 16px; }
+  .c-br { right: 16px; bottom: 16px; }
+  .filigree { display: none; }
+  .hero .scroll-cue { bottom: 78px; }
+}
+
+/* Falling cream and gold petals, matching the corner flowers */
+.fall-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.fall-petal {
+  position: absolute;
+  top: -48px;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 1.28);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall var(--t) linear var(--delay) infinite;
+}
+.fall-petal svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(140, 108, 52, .28));
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--tilt));
+  animation: petalTurn calc(var(--t) * .55) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes petalFall {
+  0% { transform: translate3d(0, -6vh, 0); opacity: 0; }
+  8% { opacity: var(--o); }
+  50% { transform: translate3d(var(--drift), 50vh, 0); }
+  90% { opacity: var(--o); }
+  100% { transform: translate3d(calc(var(--drift) * -.4), 112vh, 0); opacity: 0; }
+}
+@keyframes petalTurn {
+  from { transform: rotate(var(--tilt)); }
+  to { transform: rotate(calc(var(--tilt) + var(--spin))); }
+}
+.hero.paused .fall-petal,
+.hero.paused .fall-petal svg { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .fall-petals { display: none; }
+}
+
+.fall-bloom { width: calc(var(--s) * 1.15); height: calc(var(--s) * 1.15); }

@@ -1,0 +1,204 @@
+/* Sample 2 — Monogram Crest */
+.flora { display: none !important; }
+
+.sealed .invite, .invite.done {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(232, 207, 152, .07) 0 1px, transparent 1.5px) 0 0 / 28px 28px,
+    radial-gradient(ellipse at 50% 42%, #1a3264 0%, #102044 46%, #081226 100%);
+}
+
+.invite-frame {
+  inset: 16px;
+  border-color: rgba(217, 189, 130, .38);
+}
+.invite-frame::after { border-color: rgba(217, 189, 130, .16); }
+
+.invite-head {
+  top: clamp(28px, 6.5vh, 64px);
+}
+.crest-mono {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8vw, 5.2rem);
+  line-height: .9;
+  color: #e6cb90;
+  animation: crestMono 1.3s cubic-bezier(.2,.7,.2,1) .1s both;
+}
+.crest-mono span {
+  font-size: .55em;
+  color: #f3e2b8;
+  padding: 0 .08em;
+}
+.invite-eyebrow {
+  margin-top: 8px;
+  letter-spacing: .5em;
+  font-size: .66rem;
+  color: #f4e7cc;
+  animation: inviteIn 1.2s var(--ease) .45s both;
+}
+.invite-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  letter-spacing: .08em;
+  color: #d9bd82;
+  margin-top: 2px;
+  animation: inviteIn 1.2s var(--ease) .6s both;
+}
+@keyframes crestMono {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.crest-ring {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(92vw, 620px);
+  height: min(92vw, 620px);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 189, 130, .22);
+  pointer-events: none;
+  z-index: 0;
+  animation: crestRingIn 1.6s cubic-bezier(.2,.7,.2,1) .2s both;
+}
+.crest-ring::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 189, 130, .12);
+}
+.crest-ring i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #e2c484;
+  transform: rotate(45deg);
+  background: #0d1b38;
+}
+.crest-ring i:nth-child(1) { top: -4px; left: calc(50% - 3px); }
+.crest-ring i:nth-child(2) { bottom: -4px; left: calc(50% - 3px); }
+.crest-ring i:nth-child(3) { left: -4px; top: calc(50% - 3px); }
+.crest-ring i:nth-child(4) { right: -4px; top: calc(50% - 3px); }
+@keyframes crestRingIn {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.crest-side {
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: min(34vh, 240px);
+  background: linear-gradient(180deg, transparent, rgba(226, 196, 132, .8), transparent);
+  pointer-events: none;
+  z-index: 2;
+  animation: crestSide 1.3s cubic-bezier(.2,.7,.2,1) .7s both;
+}
+.crest-side.left { left: max(28px, calc(50% - min(80vw, 440px, 88vh) / 2 - 54px)); transform-origin: 50% 50%; }
+.crest-side.right { right: max(28px, calc(50% - min(80vw, 440px, 88vh) / 2 - 54px)); }
+.crest-side::before, .crest-side::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #e2c484;
+  transform: rotate(45deg);
+}
+.crest-side::before { top: -2px; }
+.crest-side::after { bottom: -2px; }
+@keyframes crestSide {
+  from { opacity: 0; transform: translateY(-50%) scaleY(.15); }
+  to { opacity: 1; transform: translateY(-50%) scaleY(1); }
+}
+.crest-side { transform: translateY(-50%); }
+
+.scene { animation: crestEnv 1.45s cubic-bezier(.2,.7,.2,1) .4s both, crestFloat 7.5s ease-in-out 2.1s infinite; }
+@keyframes crestEnv {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes crestFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+.mc-border {
+  inset: 8px;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(168, 132, 70, .55);
+  animation: ggFade 1s ease 1.15s both;
+}
+.mc-border::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(150, 116, 58, .7), transparent);
+}
+@keyframes ggFade { from { opacity: 0; } to { opacity: 1; } }
+
+.env-to { bottom: 6.5%; }
+
+.seal-halo {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: calc(var(--eh) * .585);
+  width: calc(var(--seal) * 1.42);
+  height: calc(var(--seal) * 1.42);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 207, 152, .45);
+  pointer-events: none;
+  animation: haloIn 1s ease 1.2s both, haloSpin 18s linear 2.2s infinite;
+}
+.seal-halo::before, .seal-halo::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #e8cf98;
+  transform: rotate(45deg);
+}
+.seal-halo::before { top: -3px; left: calc(50% - 2px); }
+.seal-halo::after { bottom: -3px; left: calc(50% - 2px); }
+@keyframes haloIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes haloSpin { to { transform: rotate(360deg); } }
+
+.seal::before { display: none; }
+
+.invite-hint { letter-spacing: .42em; }
+
+.reading .mc-border, .reading .seal-halo {
+  transform: translate3d(0, 80vh, 0);
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(.55, 0, .85, .35), opacity .7s ease;
+}
+.opening .crest-ring, .opening .crest-side, .opening .crest-mono { opacity: 0; transition: opacity .5s ease; }
+
+@media (max-width: 700px) {
+  .crest-side { display: none; }
+  .crest-ring { width: min(86vw, 360px); height: min(86vw, 360px); top: 56%; }
+  .crest-mono { font-size: 3.3rem; }
+  .invite-head { top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-halo { animation: none !important; }
+}
+
+.opening .crest-ring, .reading .crest-ring, .read .crest-ring,
+.opening .crest-side, .reading .crest-side,
+.opening .seal-halo, .reading .seal-halo, .read .seal-halo,
+.opening .mc-border, .reading .mc-border {
+  animation: none;
+  opacity: 0;
+  transition: opacity .55s ease;
+}
