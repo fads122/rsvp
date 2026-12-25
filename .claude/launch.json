@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rsvp-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/CHRIST~1/AppData/Local/Temp/claude/s/368750887789/scratchpad/serve.js", "C:/reden-josefa-rsvp"],
+      "port": 5518
+    }
+  ]
+}

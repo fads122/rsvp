@@ -11,17 +11,22 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
-<body class="admin">
+<body class="admin checking">
+
+  <div class="admin-loading" id="admin-loading" role="status" aria-live="polite">
+    <span class="admin-spinner" aria-hidden="true"></span>
+    <p>Loading</p>
+  </div>
 
   <!-- ===== Login ===== -->
-  <section class="login" id="login">
+  <section class="login" id="login" hidden>
     <form class="login-card" id="login-form">
       <p class="script">Guest List</p>
       <h1>Admin access</h1>
       <p class="muted" id="demo-note" hidden>Demo mode — password is <strong>demo</strong></p>
       <div class="field" id="email-field">
         <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="username" required>
+        <input id="email" type="email" autocomplete="username" value="admin@rsvp.com" required>
       </div>
       <div class="field">
         <label for="password">Password</label>

@@ -100,6 +100,7 @@
   }
 
   function showDash(show) {
+    document.body.classList.remove("checking");
     $("login").hidden = show;
     $("dash").hidden = !show;
   }
@@ -164,6 +165,9 @@
 
   // Stay logged in (Firebase remembers the admin on this device until "Log out")
   RSVP_API.restore()
-    .then((ok) => ok && load().then(() => showDash(true)))
-    .catch(() => {});
+    .then((ok) => {
+      if (!ok) { showDash(false); return; }
+      return load().then(() => showDash(true));
+    })
+    .catch(() => { showDash(false); });
 })();

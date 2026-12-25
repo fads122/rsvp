@@ -14,12 +14,12 @@
    ========================================================== */
 const CONFIG = {
   FIREBASE: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyAlr89KBePvqL0icFqRJPeci966azyZANY",
+    authDomain: "rsvp-c0068.firebaseapp.com",
+    projectId: "rsvp-c0068",
+    storageBucket: "rsvp-c0068.firebasestorage.app",
+    messagingSenderId: "732494561499",
+    appId: "1:732494561499:web:393f1d1555ec5bce024cfe"
   },
   DEMO_ADMIN_KEY: "demo"
 };

@@ -1,4 +1,5 @@
 body.admin { background: var(--cream-100); min-height: 100vh; }
+body.admin.checking { background: radial-gradient(ellipse at 50% 0%, var(--navy-600), var(--navy-900) 70%); }
 
 /* ---------- Login ---------- */
 .login {
@@ -112,4 +113,30 @@ tr:hover .row-delete, .row-delete:focus-visible { opacity: 1; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.admin-loading { display: none; }
+body.admin.checking .admin-loading {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  color: var(--cream-100);
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.admin-spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(236, 220, 185, .28);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: admin-spin .8s linear infinite;
+}
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .admin-spinner { animation: none; border-top-color: var(--cream-100); }
 }
